@@ -1,0 +1,20 @@
+{
+  "name": "50-docker-containerization",
+  "version": "1.0.0",
+  "description": "Docker Containerization for Node.js",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "docker:build": "docker build -t myapp .",
+    "docker:run": "docker run -p 3000:3000 --env-file .env myapp",
+    "docker:compose": "docker-compose up"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

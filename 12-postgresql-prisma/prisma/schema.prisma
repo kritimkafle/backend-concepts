@@ -1,0 +1,112 @@
+// Prisma Schema
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ===========================================
+// MODELS
+// ===========================================
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  password  String
+  role      Role     @default(USER)
+  isActive  Boolean  @default(true)
+  
+  // Profile relation (one-to-one)
+  profile   Profile?
+  
+  // Posts relation (one-to-many)
+  posts     Post[]
+  
+  // Comments relation
+  comments  Comment[]
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([email])
+  @@index([role, isActive])
+}
+
+model Profile {
+  id        Int     @id @default(autoincrement())
+  bio       String?
+  avatar    String?
+  website   String?
+  
+  // Relation to User
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int     @unique
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  published Boolean  @default(false)
+  views     Int      @default(0)
+  
+  // Relation to User (author)
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Int
+  
+  // Categories (many-to-many)
+  categories Category[]
+  
+  // Comments
+  comments  Comment[]
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([authorId])
+  @@index([published])
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  slug  String @unique
+  
+  // Many-to-many with posts
+  posts Post[]
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String
+  
+  // Relations
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    Int
+  
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Int
+  
+  createdAt DateTime @default(now())
+  
+  @@index([postId])
+  @@index([authorId])
+}
+
+// ===========================================
+// ENUMS
+// ===========================================
+
+enum Role {
+  USER
+  ADMIN
+  MODERATOR
+}

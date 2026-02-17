@@ -1,0 +1,19 @@
+{
+  "name": "26-graphql-apollo",
+  "version": "1.0.0",
+  "description": "GraphQL API with Apollo Server",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.10.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "graphql": "^16.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
